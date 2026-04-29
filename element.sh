@@ -27,6 +27,7 @@ fi
   
   ATOMIC_NUMBER=$($PSQL "SELECT atomic_number FROM elements WHERE $WHERE_VARIABLE")
 
+
   if [[ -z $ATOMIC_NUMBER ]]
   then 
     echo "I could not find that element in the database."
@@ -41,6 +42,7 @@ fi
   NAME=$($PSQL "SELECT name FROM elements WHERE $WHERE_VARIABLE")
   #Тут вивід
   echo "The element with atomic number $ATOMIC_NUMBER is $NAME ($SYMBOL). It's a $TYPE, with a mass of $ATOMIC_MASS amu. $NAME has a melting point of $MELTING_POINT celsius and a boiling point of $BOILING_POINT celsius."
+
   fi
 
   #Some comments
