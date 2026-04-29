@@ -33,7 +33,8 @@ fi
     exit
   else
   SYMBOL=$($PSQL "SELECT symbol FROM elements WHERE atomic_number=$ATOMIC_NUMBER")
-  TYPE=$($PSQL "SELECT type FROM elements WHERE atomic_number=$ATOMIC_NUMBER")
+  TYPE_ID=$($PSQL "SELECT type_id FROM properties WHERE atomic_number=$ATOMIC_NUMBER")
+  TYPE=$($PSQL "SELECT DISTINCT(type) FROM types INNER JOIN properties USING (type_id) WHERE type_ID=$TYPE_ID")
   ATOMIC_MASS=$($PSQL "SELECT atomic_mass FROM properties WHERE atomic_number=$ATOMIC_NUMBER")
   MELTING_POINT=$($PSQL "SELECT melting_point_celsius FROM properties WHERE atomic_number=$ATOMIC_NUMBER")
   BOILING_POINT=$($PSQL "SELECT boiling_point_celsius FROM properties WHERE atomic_number=$ATOMIC_NUMBER")
